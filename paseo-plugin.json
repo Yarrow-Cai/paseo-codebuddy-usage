@@ -1,0 +1,10 @@
+{
+  "id": "paseo-codebuddy-usage",
+  "name": "CodeBuddy Usage",
+  "description": "Shows your CodeBuddy and WorkBuddy Code credit balance in Paseo's usage list and sidebar.",
+  "icon": "assets/icon.png",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.21.3"
+  }
+}

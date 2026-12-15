@@ -1,0 +1,38 @@
+{
+  "name": "paseo-codebuddy-usage",
+  "version": "0.1.0",
+  "description": "Paseo usage source for CodeBuddy and WorkBuddy Code credit balances.",
+  "license": "MIT",
+  "author": "Yarrow-Cai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yarrow-Cai/paseo-codebuddy-usage.git"
+  },
+  "homepage": "https://github.com/Yarrow-Cai/paseo-codebuddy-usage#readme",
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "codebuddy",
+    "workbuddy",
+    "usage",
+    "credits"
+  ],
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "README.md",
+    "LICENSE",
+    "index.server.ts",
+    "server/",
+    "assets/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.21.3",
+    "@types/node": "^20.9.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
