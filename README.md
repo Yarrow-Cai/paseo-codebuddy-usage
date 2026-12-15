@@ -36,7 +36,7 @@ From GitHub:
 paseo plugin install github:Yarrow-Cai/paseo-codebuddy-usage --ref main
 ```
 
-Then open the usage list in Paseo and refresh, or run `paseo usage ls --refresh`. You can pin the "Credits remaining" balance to the sidebar from the usage settings.
+Then open the usage list in Paseo and refresh, or run `paseo usage ls --refresh`. Paseo shows balances in the usage list by default; to show the balance in the left sidebar usage summary, pin "Credits remaining" once from the usage settings.
 
 ## Configuration
 

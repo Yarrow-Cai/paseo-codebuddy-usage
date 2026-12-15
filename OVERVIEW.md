@@ -19,7 +19,7 @@ No plugin settings are required. Two environment variables override defaults whe
 - `CODEBUDDY_AUTH_STORE`: absolute path to a login store file.
 - `CODEBUDDY_USAGE_API_BASE`: billing service base URL, for example `https://www.workbuddy.ai`. By default the plugin uses the domestic service for `.cn` logins and the international service for `.ai` logins.
 
-Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
+After the first refresh, pin the "Credits remaining" balance in the usage settings to show it in the sidebar usage summary. Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
 
 ## Data and permissions
 
