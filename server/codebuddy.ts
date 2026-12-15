@@ -109,12 +109,11 @@ export async function discover(scope: UsageScope): Promise<UsageAccount[]> {
     if (!token) continue;
 
     const uid = store.account?.uid?.trim() || "default";
-    const nickname = store.account?.nickname?.trim();
     const accountKey = hashAccountKey(`codebuddy:${uid}`);
     return [
       {
         key: accountKey,
-        label: nickname ? `CodeBuddy (${nickname})` : "CodeBuddy",
+        label: "CodeBuddy",
         harness: "CodeBuddy",
         input: { path: storePath, accountKey },
       },

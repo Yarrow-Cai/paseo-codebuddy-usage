@@ -10,6 +10,7 @@ export default function contribute(server: PluginServerContext) {
     label: "CodeBuddy",
     icon: "assets/icon.svg",
     input,
+    refresh: "manual",
     discover,
     fetch: async (value) => fetchReport(input.parse(value)),
   });

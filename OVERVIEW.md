@@ -19,10 +19,10 @@ No plugin settings are required. Two environment variables override defaults whe
 - `CODEBUDDY_AUTH_STORE`: absolute path to a login store file.
 - `CODEBUDDY_USAGE_API_BASE`: billing service base URL, for example `https://www.workbuddy.ai`. By default the plugin uses the domestic service for `.cn` logins and the international service for `.ai` logins.
 
-After the first refresh, pin the "Credits remaining" balance in the usage settings to show it in the sidebar usage summary. Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
+The source refreshes only when you select Refresh in the usage list or run `paseo usage ls --refresh`. After refreshing, pin the "Credits remaining" balance in the usage settings to show it in the sidebar usage summary. Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
 
 ## Data and permissions
 
-The plugin reads the access token and account id from the local login store. It sends the token only to Tencent's billing service on workbuddy.cn or workbuddy.ai to request the account's credit packages. The token is never written to reports, logs, settings, or plugin inputs, and the plugin never refreshes or modifies the login store. When the token expires or is rejected, the usage card asks you to sign in through CodeBuddy again.
+The plugin reads the access token and account id from the local login store. Account labels are reduced to the product name and account identity is hashed, so nicknames, phone numbers, and account ids are not shown in usage reports. It sends the token only to Tencent's billing service on workbuddy.cn or workbuddy.ai to request the account's credit packages. The token is never written to reports, logs, settings, or plugin inputs, and the plugin never refreshes or modifies the login store. When the token expires or is rejected, the usage card asks you to sign in through CodeBuddy again.
 
 The balance comes from an undocumented billing endpoint used by the CodeBuddy web account page, so the endpoint or its response fields may change without notice. Credits are summed across all active packages in the current cycle. The plugin does not report per-session usage.

@@ -8,7 +8,9 @@ A Paseo usage source plugin that shows your **CodeBuddy / WorkBuddy Code credits
 - Lists each active credit package with remaining / total credits and its cycle end date.
 - Reads the login written by the CodeBuddy IDE extension automatically. No token to paste.
 - Never writes to the login store and never refreshes tokens itself.
+- Refreshes only on request (manual), so it makes no background network calls.
 - Shows clear expired / rejected states when the CodeBuddy login is no longer valid.
+- Keeps reports anonymous: no nickname, phone number, or raw account id.
 
 ## Requirements
 
@@ -36,7 +38,7 @@ From GitHub:
 paseo plugin install github:Yarrow-Cai/paseo-codebuddy-usage --ref main
 ```
 
-Then open the usage list in Paseo and refresh, or run `paseo usage ls --refresh`. Paseo shows balances in the usage list by default; to show the balance in the left sidebar usage summary, pin "Credits remaining" once from the usage settings.
+Then open the usage list in Paseo and select Refresh (the plugin never fetches automatically), or run `paseo usage ls --refresh`. Paseo shows balances in the usage list by default; to show the balance in the left sidebar usage summary, pin "Credits remaining" once from the usage settings.
 
 ## Configuration
 
@@ -53,7 +55,7 @@ No plugin settings are required. Optional environment variables for the daemon p
 2. Fetch re-reads the store, checks token expiry, then queries the CodeBuddy billing service for the account's active credit packages.
 3. The report exposes the summed current-cycle remaining credits as a balance and adds one detail row per package.
 
-The plugin only reads the login store. Token refresh stays with the CodeBuddy client, so the plugin cannot sign you out of CodeBuddy. Tokens are sent only to Tencent's billing service and are never logged or stored by the plugin.
+The plugin only reads the login store. Token refresh stays with the CodeBuddy client, so the plugin cannot sign you out of CodeBuddy. Tokens are sent only to Tencent's billing service and are never logged, uploaded, or stored by the plugin. Reports contain only credit numbers and package names; nicknames, phone numbers, and raw account ids are never reported.
 
 The credit data comes from an undocumented billing endpoint used by the CodeBuddy web account page and may change without notice.
 
