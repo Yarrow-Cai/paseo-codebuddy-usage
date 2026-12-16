@@ -4,7 +4,7 @@ A Paseo usage source plugin that shows your **CodeBuddy / WorkBuddy Code credits
 
 ## Features
 
-- Reports your current cycle **remaining credits** as a balance in Paseo's usage UI.
+- Reports your current cycle **credit usage** as a balance with a progress bar (used / limit) in Paseo's usage UI.
 - Lists each active credit package with remaining / total credits and its cycle end date.
 - Reads the login written by the CodeBuddy IDE extension automatically. No token to paste.
 - Never writes to the login store and never refreshes tokens itself.
@@ -38,7 +38,7 @@ From GitHub:
 paseo plugin install github:Yarrow-Cai/paseo-codebuddy-usage --ref main
 ```
 
-Then open the usage list in Paseo and select Refresh (the plugin never fetches automatically), or run `paseo usage ls --refresh`. Paseo shows balances in the usage list by default; to show the balance in the left sidebar usage summary, pin "Credits remaining" once from the usage settings.
+Then open the usage list in Paseo and select Refresh (the plugin never fetches automatically), or run `paseo usage ls --refresh`. Paseo shows balances in the usage list by default; to show the balance in the left sidebar usage summary, pin "Credits used" once from the usage settings.
 
 ## Configuration
 
@@ -53,7 +53,7 @@ No plugin settings are required. Optional environment variables for the daemon p
 
 1. Discovery reads the local CodeBuddy login store and registers the signed-in account.
 2. Fetch re-reads the store, checks token expiry, then queries the CodeBuddy billing service for the account's active credit packages.
-3. The report exposes the summed current-cycle remaining credits as a balance and adds one detail row per package.
+3. The report sums current-cycle credits across active packages, exposes used / remaining / limit as a balance (which gives Paseo its progress bar), and adds one detail row per package. Cloud-service resource points (unit `point`) are excluded from the credit balance.
 
 The plugin only reads the login store. Token refresh stays with the CodeBuddy client, so the plugin cannot sign you out of CodeBuddy. Tokens are sent only to Tencent's billing service and are never logged, uploaded, or stored by the plugin. Reports contain only credit numbers and package names; nicknames, phone numbers, and raw account ids are never reported.
 

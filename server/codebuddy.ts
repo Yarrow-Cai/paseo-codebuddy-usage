@@ -2,8 +2,9 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  balanceToneFromRemaining,
   hashAccountKey,
+  toneFromUsedPct,
+  usedPctOf,
   type UsageAccount,
   type UsageReport,
   type UsageScope,
@@ -29,10 +30,15 @@ interface CodeBuddyStore {
 interface ResourceAccount {
   PackageCode?: string;
   PackageName?: string;
+  CapacityUnit?: string;
   CycleCapacityRemainPrecise?: string | number;
   CycleCapacitySizePrecise?: string | number;
+  CycleCapacityRemain?: string | number;
+  CycleCapacitySize?: string | number;
   CapacityRemainPrecise?: string | number;
   CapacitySizePrecise?: string | number;
+  CapacityRemain?: string | number;
+  CapacitySize?: string | number;
   CycleEndTime?: string;
   ExpiredTime?: string;
 }
@@ -271,18 +277,32 @@ export async function fetchReport(input: UsageInput): Promise<UsageReport> {
 
   const accounts = payload.data?.Response?.Data?.Accounts ?? [];
   let remaining = 0;
+  let limit = 0;
   const details: NonNullable<Extract<UsageReport, { status: "available" }>["details"]> = [];
 
   accounts.forEach((account, index) => {
-    const cycleRemain = numberOrNull(account.CycleCapacityRemainPrecise);
-    const cycleSize = numberOrNull(account.CycleCapacitySizePrecise);
-    const accountRemain =
-      cycleRemain ?? numberOrNull(account.CapacityRemainPrecise) ?? 0;
-    const accountSize = cycleSize ?? numberOrNull(account.CapacitySizePrecise) ?? 0;
+    // Credits and cloud-service resource points (unit "point") are separate pools.
+    if (account.CapacityUnit && account.CapacityUnit !== "credits") return;
+
+    // Prefer the current cycle's fields; only fall back to the non-cycle totals when
+    // the response carries no cycle data at all. Mixing the two overstates a used-up package.
+    const cycleRemain =
+      numberOrNull(account.CycleCapacityRemainPrecise) ??
+      numberOrNull(account.CycleCapacityRemain);
+    const cycleSize =
+      numberOrNull(account.CycleCapacitySizePrecise) ?? numberOrNull(account.CycleCapacitySize);
+    const hasCycle = cycleRemain !== null || cycleSize !== null;
+    const accountRemain = hasCycle
+      ? (cycleRemain ?? 0)
+      : (numberOrNull(account.CapacityRemainPrecise) ?? numberOrNull(account.CapacityRemain) ?? 0);
+    const accountSize = hasCycle
+      ? (cycleSize ?? 0)
+      : (numberOrNull(account.CapacitySizePrecise) ?? numberOrNull(account.CapacitySize) ?? 0);
     const safeRemain = Math.max(0, accountRemain);
     const safeSize = Math.max(accountSize, safeRemain);
 
     remaining += safeRemain;
+    limit += safeSize;
 
     const end = shortDate(account.CycleEndTime ?? account.ExpiredTime);
     const name = account.PackageName?.trim() || account.PackageCode?.trim() || `Package ${index + 1}`;
@@ -296,6 +316,8 @@ export async function fetchReport(input: UsageInput): Promise<UsageReport> {
     });
   });
 
+  const used = Math.max(0, limit - remaining);
+
   return {
     status: "available",
     observedAt: new Date(startedAt).toISOString(),
@@ -303,11 +325,13 @@ export async function fetchReport(input: UsageInput): Promise<UsageReport> {
     balances: [
       {
         id: "credits",
-        label: "Credits remaining",
+        label: "Credits used",
         shortLabel: "cr",
+        used: round2(used),
         remaining: round2(remaining),
+        limit: round2(limit),
         unit: "credits",
-        tone: balanceToneFromRemaining(remaining),
+        tone: toneFromUsedPct(usedPctOf(used, limit)),
       },
     ],
     details,

@@ -4,7 +4,7 @@ Shows the credit balance of your CodeBuddy and WorkBuddy Code account in Paseo's
 
 ## How it works
 
-The plugin reads the login store written by the CodeBuddy IDE extension on the daemon machine, then asks Tencent's billing service for the credit packages on that account. It reports the current cycle remaining credits as a balance named "Credits remaining", and lists each active package with its remaining and total credits and cycle end date.
+The plugin reads the login store written by the CodeBuddy IDE extension on the daemon machine, then asks Tencent's billing service for the credit packages on that account. It reports the current cycle credit usage as a balance named "Credits used" with used, remaining and limit (so Paseo draws a progress bar), and lists each active package with its remaining and total credits and cycle end date. Cloud-service resource points (unit `point`) are not credits and are left out of the balance.
 
 ## Setup
 
@@ -19,7 +19,7 @@ No plugin settings are required. Two environment variables override defaults whe
 - `CODEBUDDY_AUTH_STORE`: absolute path to a login store file.
 - `CODEBUDDY_USAGE_API_BASE`: billing service base URL, for example `https://www.workbuddy.ai`. By default the plugin uses the domestic service for `.cn` logins and the international service for `.ai` logins.
 
-The source refreshes only when you select Refresh in the usage list or run `paseo usage ls --refresh`. After refreshing, pin the "Credits remaining" balance in the usage settings to show it in the sidebar usage summary. Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
+The source refreshes only when you select Refresh in the usage list or run `paseo usage ls --refresh`. After refreshing, pin the "Credits used" balance in the usage settings to show it in the sidebar usage summary. Requires Paseo 0.21.3 or later. The plugin runs on the daemon only.
 
 ## Data and permissions
 
