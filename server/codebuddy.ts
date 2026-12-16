@@ -5,6 +5,7 @@ import {
   hashAccountKey,
   toneFromUsedPct,
   usedPctOf,
+  windowFromUsedPct,
   type UsageAccount,
   type UsageReport,
   type UsageScope,
@@ -317,11 +318,25 @@ export async function fetchReport(input: UsageInput): Promise<UsageReport> {
   });
 
   const used = Math.max(0, limit - remaining);
+  const usedPct = usedPctOf(used, limit);
+  const tone = toneFromUsedPct(usedPct);
 
   return {
     status: "available",
     observedAt: new Date(startedAt).toISOString(),
-    windows: [],
+    windows:
+      usedPct === null
+        ? []
+        : [
+            windowFromUsedPct({
+              id: "credits_cycle",
+              label: "Credits",
+              shortLabel: "cr",
+              summary: true,
+              utilizationPct: usedPct,
+              tone,
+            }),
+          ],
     balances: [
       {
         id: "credits",
@@ -331,7 +346,7 @@ export async function fetchReport(input: UsageInput): Promise<UsageReport> {
         remaining: round2(remaining),
         limit: round2(limit),
         unit: "credits",
-        tone: toneFromUsedPct(usedPctOf(used, limit)),
+        tone,
       },
     ],
     details,

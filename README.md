@@ -4,7 +4,7 @@ A Paseo usage source plugin that shows your **CodeBuddy / WorkBuddy Code credits
 
 ## Features
 
-- Reports your current cycle **credit usage** as a balance with a progress bar (used / limit) in Paseo's usage UI.
+- Reports your current cycle **credit usage** as a percentage window (with progress bar) plus a used / remaining / limit balance in Paseo's usage UI.
 - Lists each active credit package with remaining / total credits and its cycle end date.
 - Reads the login written by the CodeBuddy IDE extension automatically. No token to paste.
 - Never writes to the login store and never refreshes tokens itself.
